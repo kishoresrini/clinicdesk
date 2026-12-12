@@ -1,0 +1,30 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates the API + a free Postgres.
+services:
+  - type: web
+    name: clinicdesk-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: ./build.sh
+    # demo data reloads itself when it has gone stale (no appointments today)
+    startCommand: python manage.py seed_demo --refresh-if-stale && gunicorn config.wsgi
+    healthCheckPath: /admin/login/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL
+        fromDatabase:
+          name: clinicdesk-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CORS_ALLOWED_ORIGIN_REGEXES
+        value: ^https://clinicdesk[a-z0-9-]*\.vercel\.app$
+
+databases:
+  - name: clinicdesk-db
+    plan: free

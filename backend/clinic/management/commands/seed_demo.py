@@ -32,9 +32,13 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--reset", action="store_true")
+        parser.add_argument("--refresh-if-stale", action="store_true",
+                            help="Live demo: reload data when there are no appointments today")
 
     @transaction.atomic
     def handle(self, *args, **opts):
+        if opts["refresh_if_stale"] and not Appointment.objects.filter(date=timezone.localdate()).exists():
+            opts["reset"] = True
         if opts["reset"]:
             BillItem.objects.all().delete(); Bill.objects.all().delete()
             Appointment.objects.all().delete(); Patient.objects.all().delete()

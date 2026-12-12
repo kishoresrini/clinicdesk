@@ -4,7 +4,15 @@ A front-desk web app for small clinics: register patients, give token-based appo
 
 **Stack:** React 19 · Material UI · Recharts · Django 5 · Django REST Framework · JWT · PostgreSQL (SQLite locally)
 
-> Screenshots: see `docs/screenshots/` · Live demo: _add link after deploy_
+**Live demo:** _coming soon_ · Demo logins: `admin / Admin@123` · `reception / Reception@123`
+
+![Dashboard](docs/screenshots/01-dashboard.png)
+
+| Token queue | New bill |
+|---|---|
+| ![Appointments](docs/screenshots/02-appointments.png) | ![New bill](docs/screenshots/04-new-bill.png) |
+| **Printable invoice** | **Patients** |
+| ![Invoice](docs/screenshots/06-invoice.png) | ![Patients](docs/screenshots/03-patients.png) |
 
 ## Features
 
@@ -46,8 +54,8 @@ These cover UHID and phone validation, token numbering, the double-booking guard
 
 ## Deploy (free tier)
 
-- **Backend → Render**: root `backend`, build `./build.sh`, start `gunicorn config.wsgi`, env vars from `backend/.env.example`, free PostgreSQL
-- **Frontend → Vercel**: root `frontend`, env `VITE_API_URL=https://<your-api>/api`
+1. **Backend + database → Render**: New → Blueprint → pick this repo. `render.yaml` creates the API and a free PostgreSQL database. Demo data loads itself on start.
+2. **Frontend → Vercel**: import this repo, set root directory to `frontend`, and add env `VITE_API_URL=https://<your-render-api>.onrender.com/api`. Name the project `clinicdesk…`: the API allows `https://clinicdesk*.vercel.app` by default.
 
 ## Project layout
 
