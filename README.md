@@ -4,7 +4,7 @@ A front-desk web app for small clinics: register patients, give token-based appo
 
 **Stack:** React 19 · Material UI · Recharts · Django 5 · Django REST Framework · JWT · PostgreSQL (SQLite locally)
 
-**Live demo:** _coming soon_ · Demo logins: `admin / Admin@123` · `reception / Reception@123`
+**Live demo:** https://clinicdesk-indol.vercel.app (first load can take ~30s while the free API wakes up) · Demo logins: `admin / Admin@123` · `reception / Reception@123`
 
 ![Dashboard](docs/screenshots/01-dashboard.png)
 
