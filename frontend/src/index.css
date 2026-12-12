@@ -1,0 +1,7 @@
+html, body, #root { height: 100%; margin: 0; }
+body { background: #f6f8fa; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: none !important; margin: 0 !important; }
+}
